@@ -150,11 +150,15 @@ A documentação interativa fica em `http://localhost:3001/docs`.
 
 ### Variáveis de ambiente
 
-| Variável | Descrição | Exemplo |
-|---|---|---|
-| `DATABASE_URL` | String de conexão com o PostgreSQL | `postgresql://workout:workout@localhost:5432/workout_fastapi` |
+| Variável | Usada por | Descrição | Exemplo |
+|---|---|---|---|
+| `POSTGRES_USER` | Docker Compose | Usuário criado no container do PostgreSQL | `workout` |
+| `POSTGRES_PASSWORD` | Docker Compose | Senha desse usuário | `workout` |
+| `POSTGRES_DB` | Docker Compose | Nome do banco criado na inicialização do container | `workout_fastapi` |
+| `DB_PORT` | Docker Compose | Porta da sua máquina mapeada para o PostgreSQL | `5432` |
+| `DATABASE_URL` | Aplicação | String de conexão do SQLAlchemy (driver `asyncpg`), montada a partir das variáveis acima | `postgresql+asyncpg://workout:workout@localhost:5432/workout_fastapi` |
 
-> As credenciais do exemplo são as de desenvolvimento definidas no `docker-compose.yml`. Nunca versione o arquivo `.env`.
+> O `.env.example` já traz valores de **desenvolvimento** que funcionam com o banco local do Docker Compose: basta copiá-lo para `.env`. O `DATABASE_URL` reaproveita as outras variáveis por interpolação, então precisa ficar **depois** delas no arquivo. Nunca versione o `.env` nem use essas credenciais em produção.
 
 ---
 
